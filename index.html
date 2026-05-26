@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TOUCAN Viewer">
+  <title>TOUCAN Viewer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Prevent text selection on key labels */
+    #keyboard-svg { user-select: none; -webkit-user-select: none; display: block; width: 100%; height: auto; }
+    /* Smooth scroll if keyboard wider than viewport */
+    .kbd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* Loading spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.9s linear infinite; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- ── Header ── -->
+  <header class="bg-gradient-to-r from-blue-700 to-blue-800 text-white px-4 py-3 flex items-center justify-between shadow-lg flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 bg-white bg-opacity-20 flex items-center justify-center">
+        <svg viewBox="0 0 512 512" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="168" width="192" height="152" rx="18" fill="none" stroke="white" stroke-width="24" opacity="0.5"/>
+          <rect x="276" y="168" width="192" height="152" rx="18" fill="none" stroke="white" stroke-width="24" opacity="0.5"/>
+          <rect x="104" y="334" width="36" height="28" rx="7" fill="#93c5fd"/>
+          <rect x="150" y="334" width="36" height="28" rx="7" fill="#93c5fd"/>
+          <rect x="326" y="334" width="36" height="28" rx="7" fill="#93c5fd"/>
+          <rect x="372" y="334" width="36" height="28" rx="7" fill="#93c5fd"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base font-bold leading-tight tracking-wide">TOUCAN Viewer</h1>
+        <p class="text-blue-200 text-xs leading-tight">Keymap browser · read-only</p>
+      </div>
+    </div>
+    <button id="refresh-btn"
+      class="flex items-center gap-1.5 bg-white bg-opacity-15 hover:bg-opacity-25 active:bg-opacity-30 px-3 py-2 rounded-xl text-sm font-medium transition-colors select-none">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+      </svg>
+      更新
+    </button>
+  </header>
+
+  <!-- ── Status bar ── -->
+  <div id="status-bar" class="px-4 py-2 text-sm border-b bg-blue-50 border-blue-100 text-blue-600 flex-shrink-0">
+    キーマップを取得中...
+  </div>
+
+  <!-- ── Layer tabs ── -->
+  <div class="px-4 pt-3 pb-2 flex gap-2 flex-shrink-0">
+    <button class="layer-tab px-5 py-2 rounded-xl font-semibold text-sm bg-blue-600 text-white shadow-sm transition-all" data-layer="BASE">BASE</button>
+    <button class="layer-tab px-5 py-2 rounded-xl font-medium text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all" data-layer="NAV">NAV</button>
+    <button class="layer-tab px-5 py-2 rounded-xl font-medium text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all" data-layer="SYM">SYM</button>
+    <button class="layer-tab px-5 py-2 rounded-xl font-medium text-sm bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all" data-layer="ADJ">ADJ</button>
+  </div>
+
+  <!-- ── Keyboard display ── -->
+  <main class="flex-1 px-3 pb-6">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 kbd-scroll">
+      <svg id="keyboard-svg" viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="346" fill="#F8FAFC"/>
+        <text x="450" y="178" text-anchor="middle" dominant-baseline="middle"
+          font-size="14" fill="#94A3B8" font-family="system-ui,sans-serif">読み込み中...</text>
+      </svg>
+    </div>
+
+    <!-- Legend -->
+    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 px-1">
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <span class="inline-block w-3 h-3 rounded" style="background:#EDE9FE;border:1px solid #C4B5FD"></span>レイヤー
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <span class="inline-block w-3 h-3 rounded" style="background:#FFFBEB;border:1px solid #FCD34D"></span>ホールド
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <span class="inline-block w-3 h-3 rounded" style="background:#ECFDF5;border:1px solid #A7F3D0"></span>特殊キー
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <span class="inline-block w-3 h-3 rounded" style="background:#F8FAFC;border:1px solid #CBD5E1"></span>通常
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-500">
+        <span class="inline-block w-3 h-3 rounded" style="background:#F1F5F9;border:1px solid #E2E8F0"></span>透過 ▽
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Loading overlay ── -->
+  <div id="loading-overlay"
+    class="fixed inset-0 bg-white bg-opacity-75 flex items-center justify-center z-50 hidden backdrop-blur-sm">
+    <div class="text-center">
+      <svg class="spinner w-10 h-10 text-blue-600 mx-auto mb-3" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+        <path class="opacity-75" fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+      </svg>
+      <p class="text-slate-600 font-medium text-sm">キーマップを取得中...</p>
+    </div>
+  </div>
+
+  <!-- ── Error toast ── -->
+  <div id="error-toast"
+    class="fixed bottom-4 left-4 right-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl shadow-lg z-50 hidden">
+    <div class="flex items-start gap-2">
+      <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <p id="error-msg" class="text-sm leading-snug"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
