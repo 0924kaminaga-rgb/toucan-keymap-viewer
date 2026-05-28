@@ -276,7 +276,7 @@ async function loadKeymap() {
     const headers = { Accept: 'application/vnd.github.v3+json' };
     if (GITHUB_TOKEN) headers['Authorization'] = `token ${GITHUB_TOKEN}`;
 
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, { headers, cache: 'no-store' });
     if (!res.ok) {
       const msg = res.status === 404
         ? 'ファイルが見つかりません。config.js の owner/repo/path を確認してください。'

@@ -1,4 +1,4 @@
-const CACHE = 'toucan-viewer-v1';
+const CACHE = 'toucan-viewer-v2';
 const PRECACHE = ['./', './index.html', './config.js', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   // Always fetch GitHub API live; cache everything else with network-first
   if (e.request.url.includes('api.github.com')) {
-    e.respondWith(fetch(e.request));
+    e.respondWith(fetch(e.request, { cache: 'no-store' }));
     return;
   }
   e.respondWith(
