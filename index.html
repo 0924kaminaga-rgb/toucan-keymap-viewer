@@ -18,9 +18,121 @@
     /* Loading spinner */
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { animation: spin 0.9s linear infinite; }
+
+    /* ─── Opening splash ─── */
+    #splash-overlay {
+      position: fixed; inset: 0;
+      background: #0a0e1a;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999; gap: 20px; cursor: pointer;
+      animation: splashLife 3.5s ease-in-out forwards;
+    }
+    @keyframes splashLife {
+      0%   { opacity: 0; }
+      14%  { opacity: 1; }
+      78%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .splash-title {
+      color: #fff;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(32px, 9vw, 52px);
+      letter-spacing: 0.45em; padding-right: 0.45em;
+      font-weight: 400; margin: 0;
+    }
+    .splash-kbd { width: min(88vw, 420px); height: auto; }
+    .splash-skip {
+      color: rgba(255,255,255,0.28);
+      font-size: 10px; letter-spacing: 0.2em;
+      font-family: system-ui, sans-serif; margin: 0;
+    }
+    .splash-key-g, .splash-key-b {
+      fill: #0d1b3e; stroke-width: 1.5;
+      animation-duration: 0.5s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: both;
+    }
+    .splash-key-g { stroke: #00ff88; stroke-opacity: 0.45; animation-name: keyLightG; }
+    .splash-key-b { stroke: #00aaff; stroke-opacity: 0.45; animation-name: keyLightB; }
+    .splash-tp {
+      fill: #0d1b3e; stroke: #00aaff;
+      stroke-width: 1.5; stroke-opacity: 0.45;
+      animation: keyLightB 0.5s ease-in-out 2.60s both;
+    }
+    @keyframes keyLightG {
+      0%   { fill: #0d1b3e; stroke-opacity: 0.45; filter: none; }
+      45%  { fill: #092518; stroke-opacity: 1;
+             filter: drop-shadow(0 0 4px #00ff88) drop-shadow(0 0 10px #00ff88); }
+      100% { fill: #0b2018; stroke-opacity: 0.72;
+             filter: drop-shadow(0 0 2px #00ff8860); }
+    }
+    @keyframes keyLightB {
+      0%   { fill: #0d1b3e; stroke-opacity: 0.45; filter: none; }
+      45%  { fill: #09192a; stroke-opacity: 1;
+             filter: drop-shadow(0 0 4px #00aaff) drop-shadow(0 0 10px #00aaff); }
+      100% { fill: #0b1a25; stroke-opacity: 0.72;
+             filter: drop-shadow(0 0 2px #00aaff60); }
+    }
   </style>
 </head>
 <body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- ── Opening Splash ── -->
+  <div id="splash-overlay">
+    <p class="splash-title">TOUCAN</p>
+    <svg class="splash-kbd" viewBox="0 0 596 168" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left half — neon green -->
+      <rect class="splash-key-g" x="10"  y="10" width="36" height="32" rx="4" style="animation-delay:.50s"/>
+      <rect class="splash-key-g" x="50"  y="10" width="36" height="32" rx="4" style="animation-delay:.55s"/>
+      <rect class="splash-key-g" x="90"  y="10" width="36" height="32" rx="4" style="animation-delay:.60s"/>
+      <rect class="splash-key-g" x="130" y="10" width="36" height="32" rx="4" style="animation-delay:.65s"/>
+      <rect class="splash-key-g" x="170" y="10" width="36" height="32" rx="4" style="animation-delay:.70s"/>
+      <rect class="splash-key-g" x="210" y="10" width="36" height="32" rx="4" style="animation-delay:.75s"/>
+      <rect class="splash-key-g" x="10"  y="46" width="36" height="32" rx="4" style="animation-delay:.80s"/>
+      <rect class="splash-key-g" x="50"  y="46" width="36" height="32" rx="4" style="animation-delay:.85s"/>
+      <rect class="splash-key-g" x="90"  y="46" width="36" height="32" rx="4" style="animation-delay:.90s"/>
+      <rect class="splash-key-g" x="130" y="46" width="36" height="32" rx="4" style="animation-delay:.95s"/>
+      <rect class="splash-key-g" x="170" y="46" width="36" height="32" rx="4" style="animation-delay:1.00s"/>
+      <rect class="splash-key-g" x="210" y="46" width="36" height="32" rx="4" style="animation-delay:1.05s"/>
+      <rect class="splash-key-g" x="10"  y="82" width="36" height="32" rx="4" style="animation-delay:1.10s"/>
+      <rect class="splash-key-g" x="50"  y="82" width="36" height="32" rx="4" style="animation-delay:1.15s"/>
+      <rect class="splash-key-g" x="90"  y="82" width="36" height="32" rx="4" style="animation-delay:1.20s"/>
+      <rect class="splash-key-g" x="130" y="82" width="36" height="32" rx="4" style="animation-delay:1.25s"/>
+      <rect class="splash-key-g" x="170" y="82" width="36" height="32" rx="4" style="animation-delay:1.30s"/>
+      <rect class="splash-key-g" x="210" y="82" width="36" height="32" rx="4" style="animation-delay:1.35s"/>
+      <!-- Left thumb cluster -->
+      <rect class="splash-key-g" x="82"  y="122" width="36" height="32" rx="4" style="animation-delay:1.40s"/>
+      <rect class="splash-key-g" x="122" y="129" width="36" height="32" rx="4" style="animation-delay:1.45s"/>
+      <rect class="splash-key-g" x="162" y="132" width="36" height="32" rx="4" style="animation-delay:1.50s"/>
+      <!-- Right half — cyan blue -->
+      <rect class="splash-key-b" x="276" y="10" width="36" height="32" rx="4" style="animation-delay:1.55s"/>
+      <rect class="splash-key-b" x="316" y="10" width="36" height="32" rx="4" style="animation-delay:1.60s"/>
+      <rect class="splash-key-b" x="356" y="10" width="36" height="32" rx="4" style="animation-delay:1.65s"/>
+      <rect class="splash-key-b" x="396" y="10" width="36" height="32" rx="4" style="animation-delay:1.70s"/>
+      <rect class="splash-key-b" x="436" y="10" width="36" height="32" rx="4" style="animation-delay:1.75s"/>
+      <rect class="splash-key-b" x="476" y="10" width="36" height="32" rx="4" style="animation-delay:1.80s"/>
+      <rect class="splash-key-b" x="276" y="46" width="36" height="32" rx="4" style="animation-delay:1.85s"/>
+      <rect class="splash-key-b" x="316" y="46" width="36" height="32" rx="4" style="animation-delay:1.90s"/>
+      <rect class="splash-key-b" x="356" y="46" width="36" height="32" rx="4" style="animation-delay:1.95s"/>
+      <rect class="splash-key-b" x="396" y="46" width="36" height="32" rx="4" style="animation-delay:2.00s"/>
+      <rect class="splash-key-b" x="436" y="46" width="36" height="32" rx="4" style="animation-delay:2.05s"/>
+      <rect class="splash-key-b" x="476" y="46" width="36" height="32" rx="4" style="animation-delay:2.10s"/>
+      <rect class="splash-key-b" x="276" y="82" width="36" height="32" rx="4" style="animation-delay:2.15s"/>
+      <rect class="splash-key-b" x="316" y="82" width="36" height="32" rx="4" style="animation-delay:2.20s"/>
+      <rect class="splash-key-b" x="356" y="82" width="36" height="32" rx="4" style="animation-delay:2.25s"/>
+      <rect class="splash-key-b" x="396" y="82" width="36" height="32" rx="4" style="animation-delay:2.30s"/>
+      <rect class="splash-key-b" x="436" y="82" width="36" height="32" rx="4" style="animation-delay:2.35s"/>
+      <rect class="splash-key-b" x="476" y="82" width="36" height="32" rx="4" style="animation-delay:2.40s"/>
+      <!-- Right thumb cluster -->
+      <rect class="splash-key-b" x="276" y="132" width="36" height="32" rx="4" style="animation-delay:2.45s"/>
+      <rect class="splash-key-b" x="316" y="129" width="36" height="32" rx="4" style="animation-delay:2.50s"/>
+      <rect class="splash-key-b" x="356" y="122" width="36" height="32" rx="4" style="animation-delay:2.55s"/>
+      <!-- Trackpad -->
+      <circle class="splash-tp" cx="549" cy="63" r="35"/>
+    </svg>
+    <p class="splash-skip">TAP TO SKIP</p>
+  </div>
 
   <!-- ── Header ── -->
   <header class="bg-gradient-to-r from-blue-700 to-blue-800 text-white px-4 py-3 flex items-center justify-between shadow-lg flex-shrink-0">
@@ -118,6 +230,14 @@
     </div>
   </div>
 
+  <script>
+    (function () {
+      var el = document.getElementById('splash-overlay');
+      function hide() { el.style.display = 'none'; }
+      el.addEventListener('click', hide);
+      el.addEventListener('animationend', function (e) { if (e.target === el) hide(); });
+    }());
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
